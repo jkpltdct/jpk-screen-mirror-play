@@ -1,93 +1,74 @@
-# AirPlay Receiver for Android
+# JPK Screen Mirror Play
 
-[![Stars](https://img.shields.io/github/stars/jqssun/android-airplay-server)](https://github.com/jqssun/android-airplay-server)
-[![GitHub](https://img.shields.io/github/downloads/jqssun/android-airplay-server/total?label=GitHub&logo=GitHub)](https://github.com/jqssun/android-airplay-server/releases)
-[![license](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://github.com/jqssun/android-airplay-server/blob/main/LICENSE)
-[![build](https://img.shields.io/github/actions/workflow/status/jqssun/android-airplay-server/apk.yml?label=build)](https://github.com/jqssun/android-airplay-server/actions/workflows/apk.yml)
-[![release](https://img.shields.io/github/v/release/jqssun/android-airplay-server)](https://github.com/jqssun/android-airplay-server/releases)
+Darmowy odbiornik obrazu z iPhone'a, iPada i Maca na Android TV / Google TV: lustrzane odbicie ekranu, dźwięk i wideo.
+Bez reklam, bez konta, bez wysyłania danych – działa tylko w Twojej sieci domowej.
 
-A fully featured free and open-source implementation of AirPlay for Android that turns your device into an AirPlay-compatible display and speaker, based on [UxPlay](https://github.com/FDH2/UxPlay). It is the first open-source AirPlay 2 receiver for Android and Android TV, and works with iOS/iPadOS, macOS devices as well as other sender implementations.
+Free screen mirroring receiver for Android TV / Google TV: mirror the screen, audio and video of an iPhone, iPad or Mac.
+No ads, no account, no data collection – it works only in your home network. [English below](#english).
 
-[<img height="48" alt="Get it on Google Play" src="https://jqssun.github.io/images/badges/google-play-store.svg">](https://play.google.com/store/apps/details?id=io.github.jqssun.airplay)
-[<img height="48" alt="Get it on F-Droid" src="https://jqssun.github.io/images/badges/fdroid.svg">](https://f-droid.org/packages/io.github.jqssun.airplay)
-[<img height="48" alt="Get it on GitHub" src="https://jqssun.github.io/images/badges/github.svg">](https://github.com/jqssun/android-airplay-server/releases/latest)
+## Pobieranie
 
-<video loop src='https://github.com/user-attachments/assets/79ed7c0c-0102-43cc-8816-4f00ce6a4199' alt="demo" width="200" style="display: block; margin: auto;"></video>
+Plik APK: zakładka [Releases](https://github.com/jkpltdct/jpk-screen-mirror-play/releases). Aplikacji nie ma w Sklepie Play.
 
-## Compatibility
+## Instalacja na telewizorze
 
-- Android 7.0+, including Android TV
-- AirPlay devices on the same subnet, including iOS/iPadOS, macOS devices, or other sender implementations
+1. Na telewizorze: Ustawienia → Prywatność / Bezpieczeństwo → zezwól na instalowanie aplikacji z nieznanych źródeł
+   (dla aplikacji, którą pobierasz plik, np. Downloader albo menedżer plików).
+2. Pobierz plik APK z Releases (np. aplikacją Downloader) albo skopiuj go na pendrive i otwórz menedżerem plików.
+3. Zainstaluj i raz otwórz aplikację – odbiornik startuje potem sam, także po włączeniu telewizora.
 
-## Features
+## Użycie
 
-- Screen mirroring with H.264 and H.265 (HEVC) video decoding
-- Audio streaming with AAC-ELD, AAC-LC and ALAC audio decoding
-- Video playback with support for HLS, downloads, and remote controls
-- Music playback with track information, cover art, and remote controls
-- Support for Android TV with directional pad navigation and seeking controls
-- Support for Picture-in-Picture, automatic resolution and mode switching
-- Optional PIN authentication
-- Video resolution, overscan, and frame rate control
-- Audio latency control and support for software decoder fallback
-- Debug overlay with real-time statistics (FPS, bitrate, codec, resolution, frame count, audio volume, etc.)
-- Android native media session integration with notification controls
-- Wired secondary display for macOS/iPadOS devices over USB tethering
+1. iPhone / iPad i telewizor w tej samej sieci Wi‑Fi.
+2. Na iPhonie: Centrum sterowania → Klonowanie ekranu → **JPK Screen Mirror Play**.
 
-> [!WARNING]
-> DRM content (e.g. from the Apple TV application) is not supported.
+## Licencja
 
-## Configure from ADB
+GPL-3.0 (plik [LICENSE](LICENSE)). JPK Screen Mirror Play to zmodyfikowana wersja projektu
+[jqssun/android-airplay-server](https://github.com/jqssun/android-airplay-server), opartego na
+[UxPlay](https://github.com/FDH2/UxPlay). Lista zmian: [JKP-CHANGES.md](JKP-CHANGES.md); opis oryginału i podziękowania:
+[README-upstream.md](README-upstream.md). Biblioteki: libplist (LGPL-2.1), OpenSSL (Apache-2.0), FFmpeg (LGPL-2.1+).
 
-On devices without a display, settings can also be changed over ADB. The receiver is protected by `android.permission.DUMP` so regular installed apps cannot change them. Values are passed as text using `--es`. Using `adb shell`:
+Aplikacja nie jest powiązana z Apple Inc. iPhone, iPad i Mac są znakami towarowymi Apple Inc.
 
-```bash
-export KEY="server_name" VALUE="Speaker"
-am broadcast -n io.github.jqssun.airplay/.SettingsReceiver -a io.github.jqssun.airplay.SET_SETTING --es key "$KEY" --es value "$VALUE"
+## Budowanie ze źródeł
+
+Wymaga: Android SDK z NDK 27.0.12077973, CMake 3.22.1, platformą android-37 i build-tools 37; do łatek: git, gcc,
+make, perl.
+
+```sh
+git clone --recursive https://github.com/jkpltdct/jpk-screen-mirror-play.git
+cd jpk-screen-mirror-play
+# local.properties: sdk.dir=…; opcjonalnie podpis: storeFile, storePassword, keyAlias, keyPassword
+./gradlew assembleRelease
 ```
 
-To list all settings with their current values as JSON:
+Wynik: `app/build/outputs/apk/release/app-release.apk`.
 
-```bash
-am start -n io.github.jqssun.airplay/.MainActivity
-am broadcast -n io.github.jqssun.airplay/.SettingsReceiver -a io.github.jqssun.airplay.LIST_SETTINGS
-```
+## Kontakt
 
-## Implementation
-
-This application uses the C-based [UxPlay](https://github.com/FDH2/UxPlay) library to implement the AirPlay/RAOP protocol, with a JNI bridge to the Android application layer. Audio can be decoded via MediaCodec or a software ALAC decoder, while mirroring video is decoded via MediaCodec and rendered to a SurfaceView. HLS sessions are served through a local playlist proxy.
-
-When using USB tethering, the Android device can act as a reliable secondary display over a wired connection. Apple devices natively support USB tethering over CDC-NCM, so on Android devices that default to RNDIS, you may need to switch to CDC-NCM over ADB:
-
-```bash
-adb shell settings put global tether_force_usb_functions 1
-```
-
-```mermaid
-flowchart LR
-    AppleDevice["Apple Device (Sender)"]
-    UxPlay["UxPlay (C/JNI)<br/>RAOP + mDNS<br/>FairPlay + HLS"]
-    AndroidApp["Android (Receiver)<br/>MediaCodec + AudioTrack<br/>ExoPlayer (HLS)"]
-
-    AppleDevice -- "RAOP / HLS" --> UxPlay
-    UxPlay --> AndroidApp
-```
-
-CMake is used for native C/C++ components under [`app/src/main/cpp`](app/src/main/cpp). Submodules must be initialized before building. 
-
-```bash
-git submodule update --init --recursive
-./gradlew assembleDebug
-```
-
-Check out the [CI](https://github.com/jqssun/android-airplay-server/blob/main/.github/workflows/apk.yml) for more details on reproducible builds.
-
-## Credits
-
-- [UxPlay](https://github.com/FDH2/UxPlay) for the AirPlay/RAOP server implementation
-- [FFmpeg](https://ffmpeg.org) for the lossless audio decoder
-- [Next Player](https://github.com/anilbeesetti/nextplayer) for the video player
+[Zgłoszenia (Issues)](https://github.com/jkpltdct/jpk-screen-mirror-play/issues) – są publiczne, nie wpisuj danych osobowych.
+Kod źródłowy JPK AI IPTV Media Player nie jest częścią tego repozytorium; strona: https://jkpltdct.github.io/jpk-tv/
 
 ---
 
-Disclaimer: This project is not affiliated with Apple Inc.
+## English
+
+**Download:** the APK is in [Releases](https://github.com/jkpltdct/jpk-screen-mirror-play/releases). The app is not on Google Play.
+
+**Install:** allow installing apps from unknown sources on the TV (for the app you use to open the file, e.g. Downloader
+or a file manager), download the APK or copy it from a USB drive, install it and open it once – the receiver then starts
+automatically, also after the TV is switched on.
+
+**Use:** connect the iPhone/iPad and the TV to the same Wi‑Fi network, then on the iPhone open Control Centre →
+Screen Mirroring → **JPK Screen Mirror Play**.
+
+**Licence:** GPL-3.0 ([LICENSE](LICENSE)). A modified version of
+[jqssun/android-airplay-server](https://github.com/jqssun/android-airplay-server), based on
+[UxPlay](https://github.com/FDH2/UxPlay); changes are listed in [JKP-CHANGES.md](JKP-CHANGES.md), the original description
+and credits are in [README-upstream.md](README-upstream.md). Not affiliated with Apple Inc. iPhone, iPad and Mac are
+trademarks of Apple Inc.
+
+**Build:** see the commands above (Android SDK with NDK 27.0.12077973, CMake 3.22.1, android-37, build-tools 37).
+
+**Contact:** [Issues](https://github.com/jkpltdct/jpk-screen-mirror-play/issues) – they are public, do not include personal data.

@@ -220,7 +220,7 @@ fun VideoControlsTop(
                     Icon(Icons.Rounded.ContentCopy, contentDescription = stringResource(R.string.cd_copy_url))
                 }
             }
-            if (showDownload) {
+            if (DOWNLOAD_ENABLED && showDownload) {
                 PlayerButton(onClick = onDownloadClick) {
                     when {
                         downloadProgress == null -> Icon(
@@ -580,3 +580,6 @@ internal fun formatVideoTime(ms: Long): String {
     return if (s >= 3600) "%d:%02d:%02d".format(s / 3600, (s % 3600) / 60, s % 60)
     else "%d:%02d".format(s / 60, s % 60)
 }
+
+// JPK: bez zapisywania filmów wysłanych z iPhonea (np. z YouTube) – ryzyko praw autorskich w Google Play
+private const val DOWNLOAD_ENABLED = false
